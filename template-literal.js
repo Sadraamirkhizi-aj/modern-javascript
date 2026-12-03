@@ -86,5 +86,3 @@ const query = " a&b "
 console.log(`/api/users/${id}?page=${page}`);
 console.log(`/search?q=${query}`);
 console.log(`/search?q=${encodeURIComponent(query)}`); // we put encodeURIComponent for user value always
-
-
