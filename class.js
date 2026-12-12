@@ -1,6 +1,6 @@
 class User {
     constructor(name, age){
-        this.name = name;
+        this.name = name; // the object before the dot at the call
         this.age = age;
     }
 
@@ -12,7 +12,7 @@ const user = new User("sadra", 20);
 // new creates an object from a class or constructor function
 
 console.log(user.greet());
-console.log(user);
+console.log(user); // user_1 = user_2
 console.log(typeof User);
 console.log(user instanceof User); // was this object created by this class
 // constructor runs once on new 
@@ -77,13 +77,13 @@ console.log(rectangle.area);
 // static means: this belongs to the class itself, not to the objects made from it.
 
 class User {
-  static count = 0;
+  static count = 0; // belongs to the class itself
 
   constructor(name) {
     this.name = name;
     User.count++;
   }
-
+ 
   static create(name) {
     return new User(name);
   }
@@ -133,7 +133,7 @@ class Name extends Parent {
 
   constructor(arg) {
     super(); // 1
-    this.arg = arg; // 2
+    this.arg = arg; // 2  
   }
 
   method() {}

@@ -1,4 +1,7 @@
 // json : is text that describe data. used to send between front and backend
+// JSON rules: we are allow to use " ", members, boolean, null, array, nested objects
+//             we are not allow to use ' ', comments, trailing commas, undefined, function, NaN
+
 
 const user = { name: "Sadra", age: 20, tags: ["js", "react"] };
 
@@ -10,6 +13,7 @@ console.log(typeof text); // string
 const back = JSON.parse(text); // JSON text -->  object
 
 console.log(back.tags[0]);
+console.log(back === user);
 
 console.log(JSON.stringify(user, null, 2)); // double quotes only, no comments, no trailing commas, no undefined, no function
 // console.log(JSON.stringify(value, replacer, space)); // replacer: function or array, space: number or string
@@ -46,6 +50,8 @@ try {
   console.log(error.name);
 }
 
+// 
+
 // fetch basics
 const loadPost = async () => {
   const response = await fetch("https://jsonplaceholder.typicode.com/posts/1");
@@ -80,3 +86,21 @@ await fetch(" /api/poster/1", {
 });
 // put: replace whole item
 // delete: remove item
+
+// in general :
+// Part         Example                         Meaning
+// URL          /api/posts/                     what you want
+// method       GET, POST                       what to do
+// headers      Content-Type: application/json  extra information
+// body         {"title":"Hi"}                  data you send (POST, PATCH)
+
+const check = async Url =>{
+  try{
+    const response = await fetch(Url);
+
+    console.log("answered: ", response.status, response.ok);
+  } catch(error) {
+    console.log("network error: ", error.name);
+  }
+};
+console.log("https://jsonplaceholder.typicode.com/posts/99999"); // error because it fails to parse URL from

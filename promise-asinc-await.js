@@ -41,6 +41,56 @@ console.log(3)
 // 2 wait until the the current code finishes (microtask queue)
 
 // async/await : easier syntax
+// structure of async:
+
+// async function name(parameters){   // marks the function. it will always return promise
+//   try{
+//     const result = await somePromise  // pause this function until the Promise settles. gives the value, or error
+
+//     return result;  
+//   } catch (error){
+//     return fallbackValue
+//   } finally {
+//     cleanup()
+//   }
+// }
+
+// every way to write async:
+
+// async function declaration() {}  // normal named function
+
+// const expression = async function () {}; // run once right now
+
+// const arrow = async () => {};    // most common: callback, react
+
+// const object = {
+//   async method() {}
+// };
+
+// class Api {
+  // async load() {}                // method in object
+// }
+
+// (async () => {
+//   await Promise.resolve();
+// })();
+
+
+
+// every way to write await forms:
+
+// const post = await api.get("/post/");  // for talking to the server
+// const handleSubmit = async event => {
+//   event.preventDefault();
+// await api.post("/posts/", {title)
+// };
+
+// const [c, d] = await Promise.all([p1, p2]);
+// const e = (await response.json()).title;
+// await somePromise;
+
+
+
 const run = async () => {
   try {
     const first = await wait(100, "a");
